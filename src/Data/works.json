@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "title": "عريس الساندوني",
+    "category": "SPORTS & ENTERTAINMENT",
+    "year": 2026,
+    "duration": "00:32",
+    "thumbnail": "/works/sandony.jpeg",
+    "youtubeUrl": "https://www.youtube.com/embed/pX1U0qCp9JQ",
+    "featured": true,
+    "size": "large"
+  },
+  {
+    "id": 2,
+    "title": "Fashion Reel",
+    "category": "COMMERCIAL",
+    "year": 2026,
+    "duration": "00:31",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/LXb3EKWsInQ",
+    "featured": false,
+    "size": "small"
+  },
+  {
+    "id": 3,
+    "title": "Wedding Highlights",
+    "category": "MEDICAL",
+    "year": 2025,
+    "duration": "02:15",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/L_LUpnjgPso",
+    "featured": false,
+    "size": "medium"
+  },
+  {
+    "id": 4,
+    "title": "Real Estate Promo",
+    "category": "MEDIA BUYING",
+    "year": 2025,
+    "duration": "01:08",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/3JZ_D3ELwOQ",
+    "featured": false,
+    "size": "small"
+  },
+  {
+    "id": 5,
+    "title": "Travel Cinematic",
+    "category": "AI & TECH",
+    "year": 2024,
+    "duration": "01:42",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/2Vv-BfVoq4g",
+    "featured": false,
+    "size": "large"
+  },
+  {
+    "id": 6,
+    "title": "Social Media Ad",
+    "category": "MOTION",
+    "year": 2024,
+    "duration": "00:22",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
+    "featured": false,
+    "size": "medium"
+  },
+  {
+    "id": 7,
+    "title": "Social Media Ad",
+    "category": "Social Media",
+    "year": 2024,
+    "duration": "00:22",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
+    "featured": false,
+    "size": "medium"
+  },
+  {
+    "id": 8,
+    "title": "Social Media Ad",
+    "category": "Social Media",
+    "year": 2024,
+    "duration": "00:22",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
+    "featured": false,
+    "size": "medium"
+  },
+  {
+    "id": 9,
+    "title": "Social Media Ad",
+    "category": "Social Media",
+    "year": 2024,
+    "duration": "00:22",
+    "thumbnail": "/works/work.webp",
+    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
+    "featured": false,
+    "size": "medium"
+  }
+]
