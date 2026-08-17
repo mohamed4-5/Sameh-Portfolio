@@ -67,7 +67,7 @@ function FeaturedCarousel({ lang = "en" }) {
     },
     [
       AutoScroll({
-        speed: 0.7,
+        speed: 0.35,
         startDelay: 0,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
