@@ -6,39 +6,9 @@ import {
   processCardVariants,
   processCtaVariants,
 } from "../../Animations/siteAnimations";
+import { personalInfo } from "../../Data/siteData";
 
-const steps = [
-  {
-    number: "01",
-    title: "DISCOVER",
-    subtitle: "UNDERSTANDING THE VISION",
-    description:
-      "Understand the idea, audience and objective.",
-  },
-  {
-    number: "02",
-    title: "SHAPE",
-    subtitle: "BUILDING THE PACING",
-    description:
-      "Build the structure, pacing and visual direction.",
-  },
-  {
-    number: "03",
-    title: "CRAFT",
-    subtitle: "CRAFTING THE DETAIL",
-    description:
-      "Editing, motion, sound design and finishing.",
-  },
-  {
-    number: "04",
-    title: "REFINE",
-    subtitle: "FINAL POLISH",
-    description:
-      "Review, polish and final delivery.",
-  },
-];
-
-function Process() {
+function Process({ lang = "en" }) {
   const containerRef = useRef(null);
 
   // ربط السكرول بالكامل بالقسم عشان الخط يطول وينكمش مع حركة النزول والصعود
@@ -64,7 +34,7 @@ function Process() {
       <div className="absolute top-1/2 left-1/2 h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] md:h-[700px] md:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-[50px] md:blur-[90px] pointer-events-none transform-gpu" />
 
       {/* Section Indicator */}
-      <SectionIndicator label="WORKFLOW" number="05" />
+      <SectionIndicator label={personalInfo.ui.processSectionLabel[lang]} number="05" />
 
       {/* Animated Section Header */}
       <motion.div
@@ -75,10 +45,10 @@ function Process() {
         className="relative z-10 mb-12 sm:mb-20 md:mb-24 text-center will-change-transform transform-gpu"
       >
         <span className="uppercase tracking-[0.25em] sm:tracking-[0.45em] text-xs sm:text-sm text-white/45">
-          Workflow
+          {personalInfo.ui.workflowTag[lang]}
         </span>
         <h2 className="mt-2 sm:mt-4 text-3xl sm:text-4xl md:text-6xl font-bold leading-tight px-2 text-white">
-          The Process
+          {personalInfo.ui.processHeading[lang]}
         </h2>
       </motion.div>
 
@@ -88,7 +58,7 @@ function Process() {
         {/* Central Static Background Line */}
         <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-white/10" />
 
-        {/* Central Animated Glowing Line — بيطول وينكمش بسلاسة تامة حسب السكرول نزولاً وصعوداً */}
+        {/* Central Animated Glowing Line */}
         <motion.div
           style={{ scaleY }}
           className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 origin-top bg-gradient-to-b from-white via-white/80 to-white/20 shadow-[0_0_15px_rgba(255,255,255,0.8)] z-10 will-change-transform transform-gpu"
@@ -96,7 +66,7 @@ function Process() {
 
         {/* Vertical Cards Loop */}
         <div className="space-y-6 sm:space-y-10 md:space-y-24 relative pr-6">
-          {steps.map((step, index) => {
+          {personalInfo.processSteps.map((step, index) => {
             const isEven = index % 2 === 0;
 
             return (
@@ -109,7 +79,7 @@ function Process() {
                 {/* Space Holder */}
                 <div className="w-full md:w-1/2" />
 
-                {/* Central Point Indicator (تنور وتطفي بسلاسة مع كل اتجاه للسكرول) */}
+                {/* Central Point Indicator */}
                 <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 z-20 items-center justify-center">
                   <motion.div
                     initial={{ scale: 0.8, opacity: 0.4 }}
@@ -143,22 +113,22 @@ function Process() {
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.25em] sm:tracking-[0.3em] text-white/40 group-hover:text-white/80 transition-colors">
-                          Step {step.number}
+                          {personalInfo.ui.stepPrefix[lang]} {step.number}
                         </span>
                         <span className="h-1.5 w-1.5 rounded-full bg-white/20 group-hover:bg-white group-hover:shadow-[0_0_8px_white] transition-all" />
                       </div>
 
                       <h3 className="mt-4 sm:mt-6 text-xl sm:text-2xl font-bold uppercase tracking-wider text-white">
-                        {step.title}
+                        {step.title[lang]}
                       </h3>
                       <p className="mt-1 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-white/40">
-                        {step.subtitle}
+                        {step.subtitle[lang]}
                       </p>
                     </div>
 
                     {/* Description */}
                     <p className="relative z-10 text-xs sm:text-sm leading-relaxed text-white/65 group-hover:text-white/90 transition-colors mt-4 md:mt-0">
-                      {step.description}
+                      {step.description[lang]}
                     </p>
 
                     {/* Hover Top Glow Line */}
@@ -181,7 +151,7 @@ function Process() {
           viewport={{ once: true, amount: 0.3 }}
           className="text-2xl sm:text-4xl md:text-6xl font-black uppercase tracking-tight text-white max-w-[1000px] leading-tight px-2 will-change-transform transform-gpu"
         >
-          Ready to create something unforgettable?
+          {personalInfo.ui.processCtaHeading[lang]}
         </motion.h2>
 
         <motion.a
@@ -193,7 +163,7 @@ function Process() {
           href="#contact"
           className="group mt-8 sm:mt-10 inline-flex items-center gap-2 sm:gap-3 text-base sm:text-lg md:text-xl uppercase tracking-[0.25em] sm:tracking-[0.35em] text-white transition-all hover:gap-5 hover:text-white/70 will-change-transform transform-gpu"
         >
-          <span>Let's Talk</span>
+          <span>{personalInfo.ui.letsTalk[lang]}</span>
           <span className="text-xl sm:text-2xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 transform-gpu">↗</span>
         </motion.a>
 

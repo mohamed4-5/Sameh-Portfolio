@@ -1,4 +1,4 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./sections/Hero/Hero";
 import About from "./sections/About/About";
@@ -13,8 +13,15 @@ import { frame } from "framer-motion";
 
 function App() {
   const lenisRef = useRef();
+  const [lang, setLang] = useState("en");
 
-  // 1. توحيد حلقة الأنيميشن (RAF) بين Lenis و Framer Motion للقضاء على التقل
+  // 1. تحديث اتجاه الصفحة (RTL / LTR) ولغة HTML تلقائياً
+  useEffect(() => {
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  // 2. توحيد حلقة الأنيميشن (RAF)
   useEffect(() => {
     function update(data) {
       lenisRef.current?.lenis?.raf(data.timestamp);
@@ -23,7 +30,7 @@ function App() {
     frame.update(update, true);
   }, []);
 
-  // 2. معالجة سكرول اللينكات الداخلية
+  // 3. معالجة سكرول اللينكات الداخلية
   useEffect(() => {
     const handleAnchorClick = (e) => {
       const targetLink = e.target.closest("a");
@@ -37,7 +44,7 @@ function App() {
           e.preventDefault();
 
           lenisRef.current?.lenis?.scrollTo(targetElement, {
-            offset: 0, // 👈 القيمة بالسالب لترك مسافة للـ Navbar الثابت
+            offset: 0,
             duration: 1.2,
           });
         }
@@ -52,22 +59,23 @@ function App() {
     <ReactLenis
       ref={lenisRef}
       root
-      autoRaf={false} // 👈 إيقاف الـ RAF الداخلي والاعتماد على frame.update
+      autoRaf={false}
       options={{
-        lerp: 0.09, // 👈 استجابة أسرع وأخف للماوس مقارنة بـ duration
+        lerp: 0.09,
         smoothWheel: true,
-        syncTouch: false, // 👈 تعطيل التنعيم على الموبايل لضمان أداء سلس 60fps
+        syncTouch: false,
       }}
+      className={lang === "ar" ? "lang-ar" : "lang-en"}
     >
-      <Navbar />
-      <Hero />
-      <About />
-      <WhatIOffer />
-      <Work/>
-      <Process />
-      <Contact />
+      <Navbar lang={lang} setLang={setLang} />
+      <Hero lang={lang} setLang={setLang} />
+      <About lang={lang} setLang={setLang} />
+      <WhatIOffer lang={lang} setLang={setLang} />
+      <Work lang={lang} setLang={setLang} />
+      <Process lang={lang} setLang={setLang} />
+      <Contact lang={lang} setLang={setLang} />
       <CustomCursor />
-      <Footer />
+      <Footer lang={lang} setLang={setLang} />
     </ReactLenis>
   );
 }

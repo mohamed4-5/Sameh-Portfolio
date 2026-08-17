@@ -8,7 +8,7 @@ import {
   cardItemVariants,
 } from "../../Animations/siteAnimations";
 
-// 🎨 1. كائن Lookup للأيقونات (تم إعادته بالكامل ليعمل ديناميكياً)
+// 🎨 1. كائن Lookup للأيقونات
 const serviceIcons = {
   // 🎥 أيقونة إنتاج الفيديو (ID: 01 أو 1)
   "1": (className) => (
@@ -34,7 +34,7 @@ const serviceIcons = {
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 13.5V21m0-16.5v3.75m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m6-6.75V21m0-16.5v1.5m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m6-3.75V21m0-16.5v6m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3" />
     </svg>
   ),
-  // 📷 الأيقونة الافتراضية - الكاميرا (في حال لم يتم مطابقة الـ ID)
+  // 📷 الأيقونة الافتراضية
   default: (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
@@ -42,13 +42,39 @@ const serviceIcons = {
   )
 };
 
-function WhatIOffer() {
+// 🎨 أيقونات البرامج (SVG)
+const toolIcons = {
+  "Adobe Premiere Pro": (
+    <div className="w-9 h-9 rounded-xl bg-[#00005B] flex items-center justify-center font-bold text-[#9999FF] text-xs border border-white/10 shrink-0">
+      Pr
+    </div>
+  ),
+  "Adobe After Effects": (
+    <div className="w-9 h-9 rounded-xl bg-[#00005B] flex items-center justify-center font-bold text-[#9999FF] text-xs border border-white/10 shrink-0">
+      Ae
+    </div>
+  ),
+  "DaVinci Resolve": (
+    <div className="w-9 h-9 rounded-xl bg-[#1A1A1A] flex items-center justify-center p-1.5 border border-white/10 shrink-0">
+      <svg className="w-full h-full" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="7" r="3.5" fill="#FF4B4B" />
+        <circle cx="7" cy="16" r="3.5" fill="#3B82F6" />
+        <circle cx="17" cy="16" r="3.5" fill="#EAB308" />
+      </svg>
+    </div>
+  ),
+  "Adobe Photoshop": (
+    <div className="w-9 h-9 rounded-xl bg-[#001E36] flex items-center justify-center font-bold text-[#31A8FF] text-xs border border-white/10 shrink-0">
+      Ps
+    </div>
+  ),
+};
+
+function WhatIOffer({ lang = "en" }) {
   const [activeTab, setActiveTab] = useState("services");
 
-  // دالة مساعدة لجلب الأيقونة الصحيحة ديناميكياً
   const renderServiceIcon = (id) => {
     const iconStyle = "w-6 h-6 transition-colors duration-500";
-    // تنظيف الـ ID: تحويله لنص، وإزالة الأصفار الزائدة (01 تصبح 1)
     const cleanId = String(id).replace(/^0+/, '');
     const iconRenderer = serviceIcons[cleanId] || serviceIcons.default;
     return iconRenderer(iconStyle);
@@ -69,7 +95,7 @@ function WhatIOffer() {
       </div>
 
       {/* Section Indicator */}
-      <SectionIndicator label="SERVICES" number="03" />
+      <SectionIndicator label={personalInfo.ui.servicesSectionLabel[lang]} number="03" />
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-[1400px] pl-10 pr-4 sm:pl-20 sm:px-6 lg:px-16 py-16 md:py-0">
@@ -83,10 +109,10 @@ function WhatIOffer() {
           className="text-center"
         >
           <p className="uppercase tracking-[0.3em] sm:tracking-[0.45em] text-xs sm:text-sm text-white/45">
-            WHAT I OFFER
+            {personalInfo.ui.whatIOffer[lang]}
           </p>
           <h2 className="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-6xl font-bold leading-tight px-2">
-            I craft videos with a purpose
+            {personalInfo.ui.offerHeading[lang]}
           </h2>
         </motion.div>
 
@@ -104,8 +130,8 @@ function WhatIOffer() {
             aria-label="Service performance tabs"
           >
             {[
-              { id: "services", label: "Services" },
-              { id: "expertise", label: "Expertise" }
+              { id: "services", label: personalInfo.ui.tabServices[lang] },
+              { id: "expertise", label: personalInfo.ui.tabExpertise[lang] }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -161,17 +187,16 @@ function WhatIOffer() {
                       {service.id}
                     </span>
 
-                    {/* 🌟 حاوية الأيقونة مع الجلب الديناميكي للأيقونة الصحيحة */}
                     <div className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-white/80 transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-black shadow-lg">
                       {renderServiceIcon(service.id)}
                     </div>
 
                     <h3 className="mt-6 sm:mt-8 text-2xl sm:text-3xl font-bold transition-transform duration-500 group-hover:translate-x-1 transform-gpu">
-                      {service.title}
+                      {service.title[lang]}
                     </h3>
                     
                     <p className="mt-4 text-sm sm:text-base leading-7 sm:leading-8 text-white/60 transition-colors group-hover:text-white/80">
-                      {service.description}
+                      {service.description[lang]}
                     </p>
                   </motion.div>
                 ))}
@@ -192,17 +217,27 @@ function WhatIOffer() {
                 {/* Tools Card */}
                 <motion.div
                   variants={cardItemVariants}
-                  className="group relative flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-3 hover:border-white/30 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(255,255,255,.08)] transform-gpu"
+                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
                 >
-                   <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
-                  <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10">
-                    TOOLS
+                  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
+                  <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10 text-white">
+                    {personalInfo.ui.toolsTitle[lang]}
                   </h3>
-                  <div className="space-y-3 sm:space-y-4 relative z-10">
+                  <div className="flex flex-col gap-2 relative z-10">
                     {personalInfo.expertise.software.map((item) => (
-                      <p key={item} className="text-sm sm:text-base text-white/70">
-                        {item}
-                      </p>
+                      <div
+                        key={item}
+                        className="flex items-center gap-4 py-2.5 group/item transition-colors"
+                      >
+                        {toolIcons[item] || (
+                          <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/50 text-xs shrink-0">
+                            #
+                          </div>
+                        )}
+                        <span className="text-sm sm:text-base font-medium text-white/80 group-hover/item:text-white transition-colors">
+                          {item}
+                        </span>
+                      </div>
                     ))}
                   </div>
                 </motion.div>
@@ -210,17 +245,22 @@ function WhatIOffer() {
                 {/* Expertise Card */}
                 <motion.div
                   variants={cardItemVariants}
-                  className="group relative flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-3 hover:border-white/30 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(255,255,255,.08)] transform-gpu"
+                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
                 >
-                   <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
-                  <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10">
-                    EXPERTISE
+                  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
+                  <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10 text-white">
+                    {personalInfo.ui.expertiseTitle[lang]}
                   </h3>
-                  <div className="space-y-3 sm:space-y-4 relative z-10">
-                    {personalInfo.expertise.skills.map((item) => (
-                      <p key={item} className="text-sm sm:text-base text-white/70">
-                        {item}
-                      </p>
+                  <div className="flex flex-col gap-2 relative z-10">
+                    {personalInfo.expertise.skills.map((item, index) => (
+                      <div
+                        key={index}
+                        className="py-2.5 group/item"
+                      >
+                        <span className="text-sm sm:text-base font-medium text-white/80 group-hover/item:text-white transition-colors block">
+                          {item[lang]}
+                        </span>
+                      </div>
                     ))}
                   </div>
                 </motion.div>

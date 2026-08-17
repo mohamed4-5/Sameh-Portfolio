@@ -2,19 +2,21 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { navbarAnimation } from "../../Animations/siteAnimations";
 
-function Navbar() {
+function Navbar({ lang, setLang }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
   const navLinks = [
-    { name: "ABOUT", href: "#about" },
-    { name: "SERVICES", href: "#services" },
-    { name: "WORK", href: "#work" },
-    { name: "PROCESS", href: "#process" },
+    { name: lang === "ar" ? "عني" : "ABOUT", href: "#about" },
+    { name: lang === "ar" ? "خدماتي" : "SERVICES", href: "#services" },
+    { name: lang === "ar" ? "أعمالي" : "WORK", href: "#work" },
+    { name: lang === "ar" ? "خطوات العمل" : "PROCESS", href: "#process" },
+    { name: lang === "ar" ? "تواصل معي" : "CONTACT", href: "#contact" },
   ];
 
-  const contactLink = { name: "CONTACT", href: "#contact" };
-  const allLinks = [...navLinks, contactLink];
+  const toggleLanguage = () => {
+    setLang((prevLang) => (prevLang === "en" ? "ar" : "en"));
+  };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
@@ -110,7 +112,7 @@ function Navbar() {
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
-                <li key={link.name}>
+                <li key={link.href}>
                   <a
                     href={link.href}
                     className={`
@@ -142,33 +144,36 @@ function Navbar() {
             })}
           </ul>
 
-          {/* Right Side: Contact Pill & Mobile Hamburger */}
+          {/* Right Side: Language Toggle Button & Mobile Hamburger */}
           <div className="flex items-center gap-3">
-            <a
-              href={contactLink.href}
-              className={`
-                hidden lg:inline-flex
+            <button
+              onClick={toggleLanguage}
+              aria-label="Toggle Language"
+              className="
+                inline-flex
                 items-center
                 justify-center
-                px-5
-                py-2
+                px-4
+                py-1.5
                 text-xs
                 font-semibold
                 uppercase
                 tracking-widest
                 rounded-full
                 border
+                border-white/20
+                bg-white/10
+                text-white
                 transition-all
                 duration-300
-                ${
-                  activeSection === "contact"
-                    ? "border-white bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.4)]"
-                    : "border-white/20 bg-white/10 text-white hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_15px_rgba(255,255,255,0.25)]"
-                }
-              `}
+                hover:bg-white
+                hover:text-black
+                hover:border-white
+                hover:shadow-[0_0_15px_rgba(255,255,255,0.25)]
+              "
             >
-              {contactLink.name}
-            </a>
+              {lang === "en" ? "EN" : "AR"}
+            </button>
 
             {/* Hamburger Button (Mobile) */}
             <button
@@ -268,11 +273,11 @@ function Navbar() {
           }
         `}
       >
-        {allLinks.map((link) => {
+        {navLinks.map((link) => {
           const isActive = activeSection === link.href.substring(1);
           return (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
               className={`

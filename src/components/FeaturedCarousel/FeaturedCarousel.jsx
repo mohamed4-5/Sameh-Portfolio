@@ -11,22 +11,66 @@ import {
   modalContentVariants,
 } from "../../Animations/siteAnimations";
 
-function FeaturedCarousel() {
+// قاموس الترجمة المتوافق مع بيانات JSON
+const categoryTranslations = {
+  ar: {
+    ALL: "الكل",
+    "SPORTS & ENTERTAINMENT": "رياضة وترفيه",
+    MEDICAL: "طبي",
+    "MEDIA BUYING": "ميديا باينج",
+    MOTION: "موشن جرافيك",
+    "AI & TECH": "ذكاء اصطناعي وتكنولوجيا",
+    COMMERCIAL: "إعلانات تجارية",
+  },
+  en: {
+    ALL: "All",
+    "SPORTS & ENTERTAINMENT": "Sports & Entertainment",
+    MEDICAL: "Medical",
+    "MEDIA BUYING": "Media Buying",
+    MOTION: "Motion",
+    "AI & TECH": "AI & Tech",
+    COMMERCIAL: "Commercial",
+  },
+};
+
+// 👈 استلام lang كـ Prop بنفس طريقة About Component
+function FeaturedCarousel({ lang = "en" }) {
   const [selectedVideo, setSelectedVideo] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("ALL");
   const [isHoveringCard, setIsHoveringCard] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   const cursorRef = useRef(null);
 
-  // 1. إعداد Embla المعتمد على الخصائص الأصلية المستقرة
+  // تصفية ومضاعفة العناصر لضمان الـ Infinity Loop
+  const rawFilteredWorks = useMemo(() => {
+    if (activeCategory === "ALL") return works;
+    return works.filter((item) => item.category === activeCategory);
+  }, [activeCategory]);
+
+  const filteredWorks = useMemo(() => {
+    if (rawFilteredWorks.length === 0) return [];
+    let duplicated = [...rawFilteredWorks];
+    while (duplicated.length < 8) {
+      duplicated = [...duplicated, ...rawFilteredWorks];
+    }
+    return duplicated;
+  }, [rawFilteredWorks]);
+
+  // إعداد Embla للحركة الفورية والسريعة
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, dragFree: true },
+    {
+      loop: true,
+      dragFree: true,
+      align: "center",
+      duration: 20,
+    },
     [
       AutoScroll({
-        speed: 0.3, // 👈 سرعة هادئة وسلسة
-        stopOnInteraction: false, // 👈 استئناف الحركة فوراً عند انتهاء السحب
-        stopOnMouseEnter: true, // 👈 توقف لحظي ونظيف بمجرد دخول الماوس
+        speed: 0.7,
+        startDelay: 0,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
         playOnInit: true,
       }),
     ]
@@ -36,7 +80,7 @@ function FeaturedCarousel() {
     setMounted(true);
   }, []);
 
-  // 2. ⚡ Custom Cursor (PLAY)
+  // Custom Cursor
   useEffect(() => {
     let animationFrameId;
     let mouseX = -100;
@@ -66,7 +110,29 @@ function FeaturedCarousel() {
     };
   }, [isHoveringCard, selectedVideo]);
 
-  // 3. ⌨️ زر ESC لإغلاق المودال
+  // Scroll Listener
+  useEffect(() => {
+    if (!emblaApi) return;
+    const autoScroll = emblaApi.plugins()?.autoScroll;
+    if (!autoScroll) return;
+
+    let timeoutId;
+    const handleScroll = () => {
+      if (autoScroll.isPlaying()) autoScroll.stop();
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        autoScroll.play();
+      }, 80);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearTimeout(timeoutId);
+    };
+  }, [emblaApi]);
+
+  // ESC Key
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") setSelectedVideo(null);
@@ -76,14 +142,9 @@ function FeaturedCarousel() {
   }, []);
 
   const categories = useMemo(
-    () => ["All", ...new Set(works.map((item) => item.category))],
+    () => ["ALL", ...new Set(works.map((item) => item.category))],
     []
   );
-
-  const filteredWorks = useMemo(() => {
-    if (activeCategory === "All") return works;
-    return works.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
 
   useEffect(() => {
     if (emblaApi) emblaApi.reInit();
@@ -116,7 +177,7 @@ function FeaturedCarousel() {
   };
 
   return (
-    <section className="relative pt-16 sm:pt-28 pb-10 sm:pb-16 max-w-[1700px] mx-auto overflow-hidden">
+    <section className="relative pt-16 sm:pt-28 pb-10 sm:pb-16 max-w-[1700px] mx-auto overflow-hidden" dir="ltr">
       {/* Categories Filter */}
       <motion.div
         variants={workFilterVariants}
@@ -141,11 +202,14 @@ function FeaturedCarousel() {
             {activeCategory === category && (
               <motion.div
                 layoutId="activeCarouselCategory"
-                className="absolute inset-0 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+                className="absolute inset-0 rounded-full bg-white"
                 transition={{ type: "spring", stiffness: 400, damping: 35 }}
               />
             )}
-            <span className="relative z-10">{category}</span>
+            <span className="relative z-10">
+              {/* الترجمة الديناميكية بناءً على الـ lang Prop */}
+              {categoryTranslations[lang]?.[category] || categoryTranslations.en[category] || category}
+            </span>
           </button>
         ))}
       </motion.div>
@@ -162,36 +226,31 @@ function FeaturedCarousel() {
 
         {/* Viewport */}
         <div className="overflow-hidden py-4 cursor-grab active:cursor-grabbing" ref={emblaRef}>
-          <div className="flex gap-3 sm:gap-5 px-4 touch-pan-y">
-            {filteredWorks.map((item) => (
+          <div className="flex gap-3 sm:gap-5 px-4 touch-pan-y transform-gpu">
+            {filteredWorks.map((item, index) => (
               <div
-                key={item.id}
+                key={`${item.id}-${index}`}
                 onClick={() => setSelectedVideo(item)}
-                className="!w-[140px] xs:!w-[160px] sm:!w-[190px] md:!w-[220px] lg:!w-[250px] flex-shrink-0"
+                className="flex-[0_0_140px] xs:flex-[0_0_160px] sm:flex-[0_0_190px] md:flex-[0_0_220px] lg:flex-[0_0_250px] min-w-0 transform-gpu"
               >
-                <div className="group relative w-full aspect-[9/16] rounded-[20px] sm:rounded-[26px] border border-white/15 bg-[#0d0d0d] overflow-hidden shadow-xl transition-colors duration-300 hover:border-white/40 cursor-pointer md:cursor-none">
+                <div className="group relative w-full aspect-[9/16] rounded-[20px] sm:rounded-[26px] border border-white/15 bg-[#0d0d0d] overflow-hidden transition-colors duration-300 hover:border-white/40 cursor-pointer md:cursor-none">
                   <img
                     src={item.thumbnail}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 transform-gpu"
                   />
 
-                  {/* Category Badge */}
+                  {/* Category Badge المترجم على الكارت */}
                   <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20">
                     <span className="rounded-full border border-white/20 bg-black/80 px-2 py-0.5 text-[8px] sm:text-[9px] font-mono uppercase tracking-widest text-white">
-                      {item.category}
+                      {categoryTranslations[lang]?.[item.category] || categoryTranslations.en[item.category] || item.category}
                     </span>
                   </div>
 
                   {/* Info Overlay */}
                   <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-4">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="text-[8px] sm:text-[9px] font-mono tracking-widest text-white/70 border border-white/15 rounded-full px-2 py-0.5 bg-black/60">
-                        {item.duration}
-                      </span>
-                    </div>
                     <h3 className="text-xs sm:text-sm font-bold uppercase tracking-tight text-white leading-snug line-clamp-2">
                       {item.title}
                     </h3>
@@ -208,19 +267,20 @@ function FeaturedCarousel() {
         createPortal(
           <div
             ref={cursorRef}
-            className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:flex h-20 w-20 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold tracking-widest text-white mix-blend-difference transform-gpu"
+            className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:flex h-20 w-20 items-center justify-center rounded-full bg-white/10 border border-white/20 text-xs font-bold tracking-widest text-white mix-blend-difference transform-gpu"
             style={{
               transform: "translate3d(-100px, -100px, 0) scale(0)",
               opacity: 0,
-              transition: "opacity 0.15s ease",
+              transition: "opacity 0.15s ease, transform 0.05s ease-out",
+              willChange: "transform",
             }}
           >
-            PLAY
+            {lang === "ar" ? "تشغيل" : "PLAY"}
           </div>,
           document.body
         )}
 
-      {/* 🎬 Vertical Video Modal */}
+      {/* 🎬 Modal */}
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
@@ -231,7 +291,7 @@ function FeaturedCarousel() {
                 animate="visible"
                 exit="exit"
                 onClick={() => setSelectedVideo(null)}
-                className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4"
+                className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-3 sm:p-4"
               >
                 <motion.div
                   variants={modalContentVariants}
@@ -239,11 +299,11 @@ function FeaturedCarousel() {
                   animate="visible"
                   exit="exit"
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-[380px] sm:max-w-[420px] max-h-[92vh] flex flex-col rounded-2xl sm:rounded-3xl border border-white/15 bg-[#111] overflow-hidden shadow-2xl"
+                  className="relative w-full max-w-[380px] sm:max-w-[420px] max-h-[92vh] flex flex-col rounded-2xl sm:rounded-3xl border border-white/15 bg-[#111] overflow-hidden"
                 >
                   <button
                     onClick={() => setSelectedVideo(null)}
-                    className="absolute top-3 right-3 z-30 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/20 hover:bg-white hover:text-black transition-all duration-300 text-xs sm:text-sm backdrop-blur-md"
+                    className="absolute top-3 right-3 z-30 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-black/80 text-white border border-white/20 hover:bg-white hover:text-black transition-all duration-300 text-xs sm:text-sm"
                     aria-label="Close modal"
                   >
                     ✕
@@ -262,10 +322,7 @@ function FeaturedCarousel() {
                   <div className="p-4 flex flex-col gap-2 border-t border-white/10 bg-[#0a0a0a]">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-mono uppercase tracking-widest text-white/50">
-                        {selectedVideo.category} • {selectedVideo.year}
-                      </span>
-                      <span className="text-[10px] font-mono text-white/70 border border-white/10 rounded-full px-2.5 py-0.5 bg-white/5">
-                        {selectedVideo.duration}
+                        {categoryTranslations[lang]?.[selectedVideo.category] || categoryTranslations.en[selectedVideo.category] || selectedVideo.category}
                       </span>
                     </div>
                     <h3 className="text-sm sm:text-base font-bold uppercase text-white leading-tight line-clamp-2">

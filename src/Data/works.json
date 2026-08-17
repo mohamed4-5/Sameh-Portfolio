@@ -3,99 +3,154 @@
     "id": 1,
     "title": "عريس الساندوني",
     "category": "SPORTS & ENTERTAINMENT",
-    "year": 2026,
-    "duration": "00:32",
-    "thumbnail": "/works/sandony.jpeg",
-    "youtubeUrl": "https://www.youtube.com/embed/pX1U0qCp9JQ",
-    "featured": true,
-    "size": "large"
+    "thumbnail": "https://img.youtube.com/vi/pX1U0qCp9JQ/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/pX1U0qCp9JQ"
   },
   {
     "id": 2,
-    "title": "Fashion Reel",
-    "category": "COMMERCIAL",
-    "year": 2026,
-    "duration": "00:31",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/LXb3EKWsInQ",
-    "featured": false,
-    "size": "small"
+    "title": "هل هذا اللاعب هو ملك أوروبا القادم؟ 👀🔥",
+    "category": "SPORTS & ENTERTAINMENT",
+    "thumbnail": "https://img.youtube.com/vi/fj3lOFhqdWI/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/fj3lOFhqdWI"
   },
   {
     "id": 3,
-    "title": "Wedding Highlights",
-    "category": "MEDICAL",
-    "year": 2025,
-    "duration": "02:15",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/L_LUpnjgPso",
-    "featured": false,
-    "size": "medium"
+    "title": "هل هذا اللاعب هو ملك أوروبا القادم؟ 👀🔥",
+    "category": "SPORTS & ENTERTAINMENT",
+    "thumbnail": "https://img.youtube.com/vi/s1PtZEh4cqo/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/s1PtZEh4cqo"
   },
   {
     "id": 4,
-    "title": "Real Estate Promo",
-    "category": "MEDIA BUYING",
-    "year": 2025,
-    "duration": "01:08",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/3JZ_D3ELwOQ",
-    "featured": false,
-    "size": "small"
+    "title": "CICA Cream للبشرة المتهيجة 👀✨",
+    "category": "MEDICAL",
+    "thumbnail": "https://img.youtube.com/vi/KGuhPvNIyJs/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/KGuhPvNIyJs"
   },
   {
     "id": 5,
-    "title": "Travel Cinematic",
-    "category": "AI & TECH",
-    "year": 2024,
-    "duration": "01:42",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/2Vv-BfVoq4g",
-    "featured": false,
-    "size": "large"
+    "title": "Short Film Project",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/lUcnJMLWXic/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/lUcnJMLWXic"
   },
   {
     "id": 6,
-    "title": "Social Media Ad",
-    "category": "MOTION",
-    "year": 2024,
-    "duration": "00:22",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
-    "featured": false,
-    "size": "medium"
+    "title": "ليه السعودية فرصة قوية في التجارة الإلكترونية؟ 🇸🇦🔥",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/aJWFJ6xBKt0/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/aJWFJ6xBKt0"
   },
   {
     "id": 7,
-    "title": "Social Media Ad",
-    "category": "Social Media",
-    "year": 2024,
-    "duration": "00:22",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
-    "featured": false,
-    "size": "medium"
+    "title": "الإعلانات هتجيبلك نتايج أسرع؟ 🕐🔥",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/NylhLKbUAYM/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/NylhLKbUAYM"
   },
   {
     "id": 8,
-    "title": "Social Media Ad",
-    "category": "Social Media",
-    "year": 2024,
-    "duration": "00:22",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
-    "featured": false,
-    "size": "medium"
+    "title": "اختار أقوى 3 لاعبين في الدوري الإيطالي 👀🔥",
+    "category": "SPORTS & ENTERTAINMENT",
+    "thumbnail": "https://img.youtube.com/vi/_bCWiQVRVOM/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/_bCWiQVRVOM"
   },
   {
     "id": 9,
-    "title": "Social Media Ad",
-    "category": "Social Media",
-    "year": 2024,
-    "duration": "00:22",
-    "thumbnail": "/works/work.webp",
-    "youtubeUrl": "https://www.youtube.com/embed/kJQP7kiw5Fk",
-    "featured": false,
-    "size": "medium"
+    "title": "Promo Commercial",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/yV8D_ugc9lo/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/yV8D_ugc9lo"
+  },
+  {
+    "id": 10,
+    "title": "Product Ad",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/v04tKI_eKz4/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/v04tKI_eKz4"
+  },
+  {
+    "id": 11,
+    "title": "إيه اللي بيخلي The Greek Campus مختلف؟ 👀🔥",
+    "category": "MOTION",
+    "thumbnail": "https://img.youtube.com/vi/z-6XIPaMOPA/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/z-6XIPaMOPA"
+  },
+  {
+    "id": 12,
+    "title": "هل الـAI هيتحكم في الوقت؟ 🤖⏳🔥",
+    "category": "AI & TECH",
+    "thumbnail": "https://img.youtube.com/vi/faIhtQXX1uw/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/faIhtQXX1uw"
+  },
+  {
+    "id": 13,
+    "title": "هل الـAI يقدر ينسخ عقل الإنسان؟ 🧠🤖",
+    "category": "AI & TECH",
+    "thumbnail": "https://img.youtube.com/vi/at3OVA2SAMM/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/at3OVA2SAMM"
+  },
+  {
+    "id": 14,
+    "title": "مين أقوى مشجع للإنتر في الوطن العربي؟ 👀🔥",
+    "category": "SPORTS & ENTERTAINMENT",
+    "thumbnail": "https://img.youtube.com/vi/2fT9hlPL4iE/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/2fT9hlPL4iE"
+  },
+  {
+    "id": 15,
+    "title": "Showreel Project",
+    "category": "SPORTS & ENTERTAINMENT",
+    "thumbnail": "https://img.youtube.com/vi/IOtPzURyHmA/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/IOtPzURyHmA"
+  },
+  {
+    "id": 16,
+    "title": "عملية بسيطة جدًا.. وتروح بيتك في دقائق! 👀🩺",
+    "category": "MEDICAL",
+    "thumbnail": "https://img.youtube.com/vi/oUmaAq_Qp80/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/oUmaAq_Qp80"
+  },
+  {
+    "id": 17,
+    "title": "Commercial Reel",
+    "category": "COMMERCIAL",
+    "thumbnail": "https://img.youtube.com/vi/LFHTwhl5JSY/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/LFHTwhl5JSY"
+  },
+  {
+    "id": 18,
+    "title": "Media Buying Video",
+    "category": "MEDIA BUYING",
+    "thumbnail": "https://img.youtube.com/vi/o1DaVTcejuM/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/o1DaVTcejuM"
+  },
+  {
+    "id": 19,
+    "title": "النجاح مش مجرد Results! 📊🔥",
+    "category": "MOTION",
+    "thumbnail": "https://img.youtube.com/vi/BlcRCHGJb_Q/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/BlcRCHGJb_Q"
+  },
+  {
+    "id": 20,
+    "title": "3 أرقام ممكن تغيّر نمو الـBusiness بتاعك 👀📈",
+    "category": "MOTION",
+    "thumbnail": "https://img.youtube.com/vi/9XDxgA3RmHA/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/9XDxgA3RmHA"
+  },
+  {
+    "id": 21,
+    "title": "بتقعد غلط؟ ممكن يكون ده سبب آلام ظهرك! 🩺⚠️",
+    "category": "MEDICAL",
+    "thumbnail": "https://img.youtube.com/vi/q6F4ut8aXJk/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/q6F4ut8aXJk"
+  },
+  {
+    "id": 22,
+    "title": "Commercial Ad",
+    "category": "COMMERCIAL",
+    "thumbnail": "https://img.youtube.com/vi/JIFZNpdT-WA/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/JIFZNpdT-WA"
   }
 ]
