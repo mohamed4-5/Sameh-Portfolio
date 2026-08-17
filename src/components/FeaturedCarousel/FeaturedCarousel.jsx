@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 
-import works from "../../Data/works.json";
 import {
   workFilterVariants,
   modalBackdropVariants,
@@ -33,8 +32,11 @@ const categoryTranslations = {
   },
 };
 
-// 👈 استلام lang كـ Prop بنفس طريقة About Component
 function FeaturedCarousel({ lang = "en" }) {
+  // حالة تخزين البيانات المجلوبة من Google Sheets
+  const [works, setWorks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [isHoveringCard, setIsHoveringCard] = useState(false);
@@ -42,11 +44,25 @@ function FeaturedCarousel({ lang = "en" }) {
 
   const cursorRef = useRef(null);
 
+  // 🌐 جلب البيانات ديناميكياً من SheetDB
+  useEffect(() => {
+    fetch("https://script.google.com/macros/s/AKfycbwkciRzdXdn3L3-9ps9sohudj9zfDAud9pMIkpTOEO_CG_28QFLxaL9oFAjY7WBl2ng/exec")
+      .then((res) => res.json())
+      .then((data) => {
+        setWorks(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching works from SheetDB:", err);
+        setLoading(false);
+      });
+  }, []);
+
   // تصفية ومضاعفة العناصر لضمان الـ Infinity Loop
   const rawFilteredWorks = useMemo(() => {
     if (activeCategory === "ALL") return works;
     return works.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, works]);
 
   const filteredWorks = useMemo(() => {
     if (rawFilteredWorks.length === 0) return [];
@@ -143,12 +159,12 @@ function FeaturedCarousel({ lang = "en" }) {
 
   const categories = useMemo(
     () => ["ALL", ...new Set(works.map((item) => item.category))],
-    []
+    [works]
   );
 
   useEffect(() => {
     if (emblaApi) emblaApi.reInit();
-  }, [activeCategory, emblaApi]);
+  }, [activeCategory, emblaApi, works]);
 
   useEffect(() => {
     if (selectedVideo) {
@@ -175,6 +191,14 @@ function FeaturedCarousel({ lang = "en" }) {
     document.body.classList.remove("hide-global-cursor");
     setIsHoveringCard(false);
   };
+
+  if (loading) {
+    return (
+      <div className="py-20 text-center text-white/50 font-mono text-xs uppercase tracking-widest">
+        Loading Works...
+      </div>
+    );
+  }
 
   return (
     <section className="relative pt-16 sm:pt-28 pb-10 sm:pb-16 max-w-[1700px] mx-auto overflow-hidden" dir="ltr">
@@ -207,7 +231,6 @@ function FeaturedCarousel({ lang = "en" }) {
               />
             )}
             <span className="relative z-10">
-              {/* الترجمة الديناميكية بناءً على الـ lang Prop */}
               {categoryTranslations[lang]?.[category] || categoryTranslations.en[category] || category}
             </span>
           </button>
@@ -242,7 +265,7 @@ function FeaturedCarousel({ lang = "en" }) {
                     className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 transform-gpu"
                   />
 
-                  {/* Category Badge المترجم على الكارت */}
+                  {/* Category Badge */}
                   <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-20">
                     <span className="rounded-full border border-white/20 bg-black/80 px-2 py-0.5 text-[8px] sm:text-[9px] font-mono uppercase tracking-widest text-white">
                       {categoryTranslations[lang]?.[item.category] || categoryTranslations.en[item.category] || item.category}
@@ -251,7 +274,7 @@ function FeaturedCarousel({ lang = "en" }) {
 
                   {/* Info Overlay */}
                   <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-4">
-                    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-tight text-white leading-snug line-clamp-2">
+                    <h3 dir="auto" className="text-xs sm:text-sm font-bold uppercase tracking-tight text-white leading-snug line-clamp-2">
                       {item.title}
                     </h3>
                   </div>
@@ -325,7 +348,7 @@ function FeaturedCarousel({ lang = "en" }) {
                         {categoryTranslations[lang]?.[selectedVideo.category] || categoryTranslations.en[selectedVideo.category] || selectedVideo.category}
                       </span>
                     </div>
-                    <h3 className="text-sm sm:text-base font-bold uppercase text-white leading-tight line-clamp-2">
+                    <h3 dir="auto" className="text-sm sm:text-base font-bold uppercase text-white leading-tight line-clamp-2">
                       {selectedVideo.title}
                     </h3>
                   </div>
