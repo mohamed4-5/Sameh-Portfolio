@@ -10,31 +10,26 @@ import {
 
 // 🎨 1. كائن Lookup للأيقونات
 const serviceIcons = {
-  // 🎥 أيقونة إنتاج الفيديو (ID: 01 أو 1)
   "1": (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v16.5h16.5V3.75H3.75Zm0 5.25h16.5M7.5 3.75l2.25 5.25M13.5 3.75l2.25 5.25" />
     </svg>
   ),
-  // 📢 أيقونة التسويق الرقمي (ID: 02 أو 2)
   "2": (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="M10.34 15.84c-.141-.081-.29-.153-.446-.216a9.011 9.011 0 0 0-3.328-.624h-.368A2.25 2.25 0 0 1 4 12.75v-1.5c0-1.243 1.007-2.25 2.25-2.25h.368c1.18 0 2.302-.222 3.328-.624.157-.063.305-.135.446-.216l8.835-5.048C20.208 2.53 21 3.238 21 4.364v15.272c0 1.126-.792 1.834-1.779 1.272l-8.881-5.076ZM4 12.75l.5 6h2.25l1-6" />
     </svg>
   ),
-  // 📱 أيقونة محتوى الموبايل/الريلز (ID: 03 أو 3)
   "3": (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
     </svg>
   ),
-  // 📊 أيقونة تحليل الأداء (ID: 04 أو 4)
   "4": (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 13.5V21m0-16.5v3.75m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m6-6.75V21m0-16.5v1.5m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3m6-3.75V21m0-16.5v6m0 0a1.5 1.5 0 0 1 0 3m0-3a1.5 1.5 0 0 0 0 3" />
     </svg>
   ),
-  // 📷 الأيقونة الافتراضية
   default: (className) => (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
       <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
@@ -74,7 +69,7 @@ function WhatIOffer({ lang = "en" }) {
   const [activeTab, setActiveTab] = useState("services");
 
   const renderServiceIcon = (id) => {
-    const iconStyle = "w-6 h-6 transition-colors duration-500";
+    const iconStyle = "w-6 h-6 transition-colors duration-300";
     const cleanId = String(id).replace(/^0+/, '');
     const iconRenderer = serviceIcons[cleanId] || serviceIcons.default;
     return iconRenderer(iconStyle);
@@ -86,12 +81,10 @@ function WhatIOffer({ lang = "en" }) {
       className="relative min-h-screen overflow-hidden bg-[#090909] md:pb-16"
       style={{ paddingTop: "var(--navbar-height)" }}
     >
-      {/* Background Gradients & Effects */}
+      {/* Background Subtle Effects (تم تخفيفها لتبدو أهدأ) */}
       <div className="absolute inset-0 pointer-events-none transform-gpu" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.08),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,.04),transparent_45%),linear-gradient(180deg,#090909_0%,#0d0d0d_100%)]" />
-        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:100%_70px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle,transparent_45%,rgba(0,0,0,.45)_100%)]" />
-        <div className="absolute top-1/2 left-1/2 h-[350px] w-[350px] sm:h-[500px] sm:w-[500px] md:h-[700px] md:w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.04] blur-[60px] md:blur-[90px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.04),transparent_50%),linear-gradient(180deg,#090909_0%,#0d0d0d_100%)]" />
+        <div className="absolute inset-0 opacity-[0.02] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:100%_70px]" />
       </div>
 
       {/* Section Indicator */}
@@ -178,20 +171,17 @@ function WhatIOffer({ lang = "en" }) {
                   <motion.div
                     key={service.id}
                     variants={cardItemVariants}
-                    className="group relative overflow-hidden rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-3 hover:border-white/30 hover:bg-white/[0.05] hover:shadow-[0_20px_60px_rgba(255,255,255,.08)] transform-gpu"
+                    className="group relative overflow-hidden rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
                   >
-                    <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
-                    <div className="absolute top-0 left-0 h-px w-0 bg-gradient-to-r from-white to-transparent transition-all duration-700 group-hover:w-full" />
-                    
-                    <span className="absolute right-4 top-1 sm:right-6 sm:top-2 text-[60px] sm:text-[90px] md:text-[120px] font-black text-white/[0.03] transition-all duration-500 group-hover:text-white/[0.08] group-hover:scale-110 select-none transform-gpu">
+                    <span className="absolute right-4 top-1 sm:right-6 sm:top-2 text-[60px] sm:text-[90px] md:text-[120px] font-black text-white/[0.02] transition-colors duration-300 group-hover:text-white/[0.05] select-none transform-gpu">
                       {service.id}
                     </span>
 
-                    <div className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-white/80 transition-all duration-500 group-hover:scale-110 group-hover:border-white group-hover:bg-white group-hover:text-black shadow-lg">
+                    <div className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-white/80 transition-all duration-300 group-hover:border-white/30 group-hover:bg-white group-hover:text-black">
                       {renderServiceIcon(service.id)}
                     </div>
 
-                    <h3 className="mt-6 sm:mt-8 text-2xl sm:text-3xl font-bold transition-transform duration-500 group-hover:translate-x-1 transform-gpu">
+                    <h3 className="mt-6 sm:mt-8 text-2xl sm:text-3xl font-bold text-white transition-colors">
                       {service.title[lang]}
                     </h3>
                     
@@ -217,9 +207,8 @@ function WhatIOffer({ lang = "en" }) {
                 {/* Tools Card */}
                 <motion.div
                   variants={cardItemVariants}
-                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
+                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
                 >
-                  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
                   <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10 text-white">
                     {personalInfo.ui.toolsTitle[lang]}
                   </h3>
@@ -245,9 +234,8 @@ function WhatIOffer({ lang = "en" }) {
                 {/* Expertise Card */}
                 <motion.div
                   variants={cardItemVariants}
-                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
+                  className="group relative overflow-hidden flex-1 rounded-[20px] sm:rounded-[30px] border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:p-10 transition-all duration-300 hover:-translate-y-2 hover:border-white/30 hover:bg-white/[0.05] transform-gpu"
                 >
-                  <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-white/10 blur-[50px] opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-events-none" />
                   <h3 className="mb-6 sm:mb-8 text-xl sm:text-2xl font-bold tracking-wider relative z-10 text-white">
                     {personalInfo.ui.expertiseTitle[lang]}
                   </h3>

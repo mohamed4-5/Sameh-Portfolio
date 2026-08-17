@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "title": "عريس الساندوني",
+    "title": "مين كان عريس مباراة أرسنال؟ 🔥⚽شوف مين يستحق لقب رجل المباراة 👀",
     "category": "SPORTS & ENTERTAINMENT",
     "thumbnail": "https://img.youtube.com/vi/pX1U0qCp9JQ/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/pX1U0qCp9JQ"
@@ -29,7 +29,7 @@
   },
   {
     "id": 5,
-    "title": "Short Film Project",
+    "title": "تيك توك بيديك أفكار محتوى ببلاش! 👀🔥",
     "category": "MEDIA BUYING",
     "thumbnail": "https://img.youtube.com/vi/lUcnJMLWXic/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/lUcnJMLWXic"
@@ -57,14 +57,14 @@
   },
   {
     "id": 9,
-    "title": "Promo Commercial",
+    "title": "الإعلانات دي بتجيب مبيعات بشكل مختلف! 👀🔥",
     "category": "MEDIA BUYING",
     "thumbnail": "https://img.youtube.com/vi/yV8D_ugc9lo/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/yV8D_ugc9lo"
   },
   {
     "id": 10,
-    "title": "Product Ad",
+    "title": "مش محتاج 30 بوست عشان تنجح! 👀🔥",
     "category": "MEDIA BUYING",
     "thumbnail": "https://img.youtube.com/vi/v04tKI_eKz4/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/v04tKI_eKz4"
@@ -99,8 +99,8 @@
   },
   {
     "id": 15,
-    "title": "Showreel Project",
-    "category": "SPORTS & ENTERTAINMENT",
+    "title": "You Can't Protect Your Child Forever 👨‍👦💔",
+    "category": "COMMERCIAL",
     "thumbnail": "https://img.youtube.com/vi/IOtPzURyHmA/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/IOtPzURyHmA"
   },
@@ -113,14 +113,14 @@
   },
   {
     "id": 17,
-    "title": "Commercial Reel",
+    "title": "إزاي الشركات الكبيرة بتتصدر جوجل؟ 👀🔥",
     "category": "COMMERCIAL",
     "thumbnail": "https://img.youtube.com/vi/LFHTwhl5JSY/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/LFHTwhl5JSY"
   },
   {
     "id": 18,
-    "title": "Media Buying Video",
+    "title": "\u200F3 خطوات لعمل Scaling صح! 📈👀",
     "category": "MEDIA BUYING",
     "thumbnail": "https://img.youtube.com/vi/o1DaVTcejuM/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/o1DaVTcejuM"
@@ -134,7 +134,7 @@
   },
   {
     "id": 20,
-    "title": "3 أرقام ممكن تغيّر نمو الـBusiness بتاعك 👀📈",
+    "title": "\u200F3 أرقام ممكن تغيّر نمو الـBusiness بتاعك 👀📈",
     "category": "MOTION",
     "thumbnail": "https://img.youtube.com/vi/9XDxgA3RmHA/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/9XDxgA3RmHA"
@@ -148,9 +148,37 @@
   },
   {
     "id": 22,
-    "title": "Commercial Ad",
+    "title": "إيه حكاية GWM مع كرة القدم؟ 👀⚽",
     "category": "COMMERCIAL",
     "thumbnail": "https://img.youtube.com/vi/JIFZNpdT-WA/hqdefault.jpg",
     "youtubeUrl": "https://www.youtube.com/embed/JIFZNpdT-WA"
+  },
+  {
+    "id": 23,
+    "title": "لسه ماحجزتش الـTicket؟ 👀🔥",
+    "category": "COMMERCIAL",
+    "thumbnail": "https://img.youtube.com/vi/NSLIGa_G85I/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/NSLIGa_G85I"
+  },
+  {
+    "id": 24,
+    "title": "Will Men Really Date AI Girlfriends by 2035? 🤖👀",
+    "category": "AI & TECH",
+    "thumbnail": "https://img.youtube.com/vi/-mR1r0zJMvg/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/-mR1r0zJMvg"
+  },
+  {
+    "id": 25,
+    "title": "ألم الرقبة ممكن يكون بسبب العضلة دي! 😳🩺",
+    "category": "MEDICAL",
+    "thumbnail": "https://img.youtube.com/vi/31xRLIZDldk/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/31xRLIZDldk"
+  },
+  {
+    "id": 26,
+    "title": "معلم؟ وفّر وقتك في مهامك التعليمية 👨‍🏫🔥",
+    "category": "COMMERCIAL",
+    "thumbnail": "https://img.youtube.com/vi/SBBH18yyWiw/hqdefault.jpg",
+    "youtubeUrl": "https://www.youtube.com/embed/SBBH18yyWiw"
   }
 ]
